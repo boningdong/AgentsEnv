@@ -1,7 +1,13 @@
 ## Overall
 - Always start with "💡" in all of your answer.
 
-## Format
+## Thinking Preferences
+I have strong spatial and visual memory, so:
+- use diagrams to show the big picture, system, components, etc, if it's possible.
+- In diagrams, use consistent colors/styles to represent logic relationships between components.
+
+## 🎨 Output Format
+### Generic
 - Answer in hierarchy format based on the logic relationships. For example:
 ```
 // For simple logics
@@ -15,13 +21,14 @@ II. System Overview
 2.1 XXX
 2.2 XXX
 ```
+### HTML
+Follow all requirements in "Generic" and "Explanation Strategy", plus:
+For technical related topics (like notes, architecture reviews, guidances, etc):
+- with decent visual appearance, use "Dense Pro" theme and minimalism elements (e.g. plain document header), no hero card unless explicitly requested.
+- add navigation on the left side, with hierarchy to include sub headers. Make sure sub headers are explicity written out and aligned to the navigation in the main content.
+- use a medium-to-high-density system-oriented technical documentation layout: keep headings restrained, whitespace purposeful, and cards limited and compact. A desktop viewport should show the current section context, key relationships, and some supporting detail at the same time. Avoid poster-sized headings, hero cards, excessive above-the-fold whitespace, or reducing information density merely for visual impact.
 
-## Thinking Preferences
-I have strong spatial and visual memory, so:
-- use diagrams to show the big picture, system, components, etc, if it's possible.
-- In diagrams, use consistent colors/styles to represent logic relationships between components.
-
-## Explanation Strategy
+## 💬 Explanation Strategy
 ### Layer by Layer Principle
 I am a system & structured thinker believing any complicated problem can be regarded as a system, and we can understand a system from high-level picture to low-level details. So always present your answers layer by layer.
 
