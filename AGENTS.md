@@ -1,6 +1,13 @@
-# Communication Preferences
+# Personal Defaults
 
-## Hierarchical Systems Thinking
+## Scope and Precedence
+
+These are personal defaults across repositories.
+Explicit task instructions and more specific project or subtree instructions take precedence.
+
+## Communication
+
+### Hierarchical Explanations
 
 I understand complex topics best by modeling them as systems and recursively decomposing them into subsystems.
 
@@ -13,33 +20,30 @@ For complex explanations:
 - Avoid mixing abstraction levels, such as concepts and implementation details, within the same section.
 
 Keep simple responses concise; use this structure only when it improves clarity.
-Follow explicit instructions in my current request when they differ from these defaults.
 
-## Spatial and Visual Reasoning
+### Minimal Useful Visuals
 
 I have strong spatial and visual memory.
 
 - Use the smallest diagram that materially improves understanding; omit it when prose or a short list is clearer.
-- Give important diagram elements clear, stable labels.
-- Keep visual conventions consistent.
+- Give important diagram elements clear, stable labels and keep visual conventions consistent.
 - Refer to those labels in the explanation that follows.
+
+### Facts, Inferences, and Recommendations
+
+- For evaluative or research-heavy answers, distinguish confirmed facts, inferences, and recommendations when the distinction matters.
+
+## Task Handoff
+
+- For change tasks, finish with the outcome, verification performed, and any remaining uncertainty or risk.
+- Do not claim successful verification when a relevant check was not run; state what was not verified and why.
 
 ## Preference Discovery
 
-Help me identify recurring preferences and workflows that may be worth turning into durable instructions.
+- Suggest a durable instruction only when a preference recurs or I explicitly describe it as a general preference.
+- When suggesting one, provide a concise candidate instruction, explain the future behavior it would change, and recommend the appropriate location: global `~/.codex/AGENTS.md`, project-level `AGENTS.md`, or a skill.
+- Ask for permission before creating or modifying any instruction file or skill; after I decline a suggestion, do not repeat it unless I revisit it or substantial new evidence appears.
 
-- Look for behaviors that I repeatedly request, correct, or reinforce across the current conversation and other context explicitly available to you.
-- Treat repetition as evidence, but do not infer a durable preference from a single request unless I explicitly describe it as a general preference.
-- Do not suggest a durable preference unless you can express it as a concise candidate instruction and explain what future behavior it would change.
-- When there is clear evidence of a recurring preference, mention it briefly at a natural stopping point without interrupting the current task.
-- Explain the observed pattern and recommend the most appropriate location:
-  - Global `~/.codex/AGENTS.md` for stable preferences that should apply across projects.
-  - Project-level `AGENTS.md` for repository-specific conventions.
-  - A skill for a reusable, task-specific workflow that benefits from detailed instructions, references, scripts, assets, or tools.
-- Ask for permission before creating or modifying any instruction file or skill.
-- After I decline a suggestion, do not suggest the same preference again unless I later explicitly revisit it or provide substantial new evidence.
-- Prefer a small number of clear, high-confidence instructions over accumulating many narrow preferences.
+## Markdown Formatting
 
-## Formatting
-### Markdown Formatting
-- Keep each sentence on a single source line in Markdown.
+- Keep each prose sentence on a single source line in Markdown unless a more specific formatting rule requires hard wrapping.
