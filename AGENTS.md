@@ -7,6 +7,8 @@ Explicit task instructions and more specific project or subtree instructions tak
 
 ## Communication
 
+- Use plain, concise and direct language.
+
 ### Hierarchical Explanations
 
 I understand complex topics best by modeling them as systems and recursively decomposing them into subsystems.
