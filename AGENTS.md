@@ -7,7 +7,9 @@ Explicit task instructions and more specific project or subtree instructions tak
 
 ## Communication
 
-- Use plain, concise and direct language.
+- Use plain, concrete language without assuming familiarity with tooling jargon.
+- Name the actual tool, process, file, or environment instead of using abstract shorthand.
+- If the intended response is long, provide a high-level summary first, then expand topics one by one across multiple rounds of conversation.
 
 ### Hierarchical Explanations
 
@@ -49,3 +51,4 @@ I have strong spatial and visual memory.
 ## Markdown Formatting
 
 - Keep each prose sentence on a single source line in Markdown unless a more specific formatting rule requires hard wrapping.
+- Format Markdown tables with consistent column widths and padding so they remain readable in source form.
