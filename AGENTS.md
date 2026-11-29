@@ -55,3 +55,6 @@ I have strong spatial and visual memory.
 - Keep each paragraph focused on one main point. Keep supporting sentences together, and start a new paragraph with a blank line when you move to a different point, even under the same heading.
 - When a section covers several distinct topics or stages, group the related paragraphs under descriptive subheadings. Use a subheading when it helps the reader find or understand a meaningful part of the section.
 - Format Markdown tables with consistent column widths and padding so they remain readable in source form.
+
+## Writing for AI
+- When writing workflow instructions for agents, state the goal, who owns each stage, when to hand off or pause, and what counts as done. Leave tool choice and routine execution details to the agent. Be specific when a step or tool is a real requirement for correctness, approval, or verification.
