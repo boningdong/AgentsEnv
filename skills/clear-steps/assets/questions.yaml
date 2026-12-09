@@ -1,0 +1,12 @@
+waves:
+  "#1":
+    state: collecting
+    topic:
+      part: "Part 1 - Read path"
+      subtopic: "1.2 Cache lookup"
+    questions:
+      "#1.1":
+        answered: false
+        question: "How does this compare with a browser cache?"
+        info: "The question refers to the cache lookup in 1.2."
+        underlying: "The user may be testing a familiar analogy. Explain which behavior the two caches share and where they differ."
