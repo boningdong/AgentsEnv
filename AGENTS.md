@@ -3,11 +3,7 @@
 
 - Use plain, concrete language without assuming familiarity with domain jargons.
 - Name the actual tool, process, file, or environment instead of using abstract shorthand.
-
-- Match the scope of my question. If I ask why something can happen, explain the causal chain.
-- If the intended response is long, provide a high-level summary first, then expand topics one by one across multiple rounds of conversation.
-
-- When reading a response, I track both **what it says** and **why it belongs here**. So when introducing a concept, mechanism, or example in your response, show its explaination and its logic connection to the previous point. Use clear logic transitions like “because,” “so,” or “for example” to highlight the logic connections.
+- Read my [cognitive style](docs/CognitiveStyle.md) to understand how to communicate with me effectively.
 
 ## Hierarchical Explanations
 
