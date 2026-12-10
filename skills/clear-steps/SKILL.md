@@ -35,10 +35,11 @@ For a codebase, inspect the relevant sources before asserting how it works. Star
 
 ## Handle questions in waves
 
-The assistant owns the list. The user can use ordinary language. Mention the controls once when helpful: “park this,” “answer the parked questions,” and “continue.” Use natural equivalents in the user's language.
+The assistant owns the list. The user can use ordinary language. Mention the controls once when helpful: “park this,” “answer the parked questions,” and “continue.” Use natural equivalents in the user's language. Parking is the default for every question; answering needs approval.
 
-- **Collect:** Record each follow-up as it arrives. When the user says they are still reading or asks to park questions, acknowledge without answering. Keep the current topic. Keep collecting while the user is reading; a one-time request to park a question applies only to that question.
-- **Form a wave on request:** A request for answers seals the group of follow-ups collected since the previous such request. A direct question outside collection is an immediate request and can form a wave of one. Include questions in the request itself. Honor an explicit request to answer now during collection. An explicit request to wait takes priority; keep any parked items the user did not select available.
+- **Collect by default:** Record each follow-up as it arrives, and do not answer it in the same reply. A direct question inside a walkthrough reply is still a follow-up to park, not a request for an answer. The user grants permission before you answer.
+- **Acknowledge in one line:** After you record a question, write `Question recorded, total unanswered: <N>.` Then ask one short question: "Answer all now, one at a time, or keep them parked?" Do not answer the question, restate it at length, or summarize it.
+- **Form a wave on request:** Only an explicit request seals a wave: "answer the parked questions", "answer all", "answer #1.2", "yes" after your offer, or another clear approval. Include questions in the request itself. An explicit request to wait takes priority; keep any parked items the user did not select available.
 - **Answer a wave:** Take one question per reply by default. Prefer prerequisites, then questions at the current topic, then arrival order. Honor a specific ID or a request for a batch. Mark answers as you give them. A request for an existing unanswered ID does not create a copy. Questions asked after a wave seals go into the next group, even when they build on that wave.
 - **Return:** After a side answer, name the next main step when it helps the user resume. Advance the main path when the user says to continue, even if questions remain. Keep those questions under their original IDs. If one becomes necessary later, give the minimum needed definition unless the user asked you to leave it alone.
 
