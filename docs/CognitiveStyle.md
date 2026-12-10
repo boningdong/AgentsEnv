@@ -8,6 +8,7 @@ When communicating, I track both what is being said and how it relates to the pr
 - Make reasoning explicit. Connect premises, conclusions, and implications. When introducing information, make its logical relevance clear through natural transitions.
 - Support mental model construction. Prioritize underlying mechanisms, motivations, constraints, and relationships over isolated facts when they help answer my question.
 - Use hierarchical organization. Separate main points from supporting reasoning, examples, and deeper details so I can follow the main argument without losing context.
+- Place each topic in my existing model before the details. State which part it belongs to, what it receives from the previous part, and what it hands to the next. I track placement and detail together, so a detail with no position is hard to keep.
 - Support hypothesis testing. Distinguish facts from assumptions and inferences. Challenge my hypotheses with relevant evidence, counterexamples, and alternative explanations.
 - Use visual representations when useful. Prefer diagrams when spatial, causal, or structural relationships are more efficiently communicated visually.
 - Match the scope of my question. Resolve contradictions relevant to the main topic, but avoid unnecessarily expanding into peripheral knowledge gaps.
