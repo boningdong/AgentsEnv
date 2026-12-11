@@ -10,6 +10,7 @@
 I understand complex topics best by modeling them as systems and recursively decomposing them into subsystems.
 
 - Give a high-level picture first with at lower level concepts that are at most 3 layers deep that the big picture.
+- Locate each topic in that picture before the details: which part it belongs to, what it receives from the previous part, and what it hands to the next. Keep the placement to two or three sentences. (Reason: the placement rule in my cognitive style.)
 - Highlight the relationship between concepts/modules/terms/etc within the big picture.
 - Identify the system's goals, boundaries, inputs, and outputs.
 - Name subsystems/subconcepts clearly and consistently.

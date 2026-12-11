@@ -31,6 +31,8 @@ For a codebase, inspect the relevant sources before asserting how it works. Star
 - Start with where this part sits and why it matters to the whole. Then follow one handoff or cause-and-effect chain. Go one level deeper when needed; use one example if it helps. Stop at a meaningful boundary and name the proposed next stop without teaching it yet.
 - Add main explanations to their numbered section in `main.md` as you deliver them. Reuse that number across turns until you begin a new part of the main explanation. Keep side answers out of `main.md`.
 - Bridge a new idea to a familiar one if the user offers a reference point. State the shared relationship and where the comparison breaks. If a missing term blocks progress, give the smallest useful definition in place.
+- When a reply builds on earlier context, restate that context once, near the start. The reader cannot see the previous reply easily, because it may be off the screen. Use a line or a small diagram. That one mention covers later references in the same reply, so do not repeat it. Add more only where the argument needs it.
+- Make the restatement stand on its own. Name the items the reply refers to, and spell out a numbered list instead of pointing at it. Do not use a bare label such as "(3)" or "Part 2" unless the reply shows what the label means.
 - When the user offers a model, say what it predicts correctly and correct the specific link that fails. At a useful boundary, optionally invite one prediction or one explanation in the user's own words. Do not require a quiz before they can continue.
 
 ## Handle questions in waves
