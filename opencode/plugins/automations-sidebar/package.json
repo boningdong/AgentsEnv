@@ -1,0 +1,14 @@
+{
+  "name": "automations-sidebar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only sidebar section for OpenCode scheduled automations",
+  "exports": {
+    ".": "./server.js",
+    "./tui": "./tui.tsx"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
