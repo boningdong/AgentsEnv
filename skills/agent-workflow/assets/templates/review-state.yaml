@@ -1,9 +1,0 @@
-request: "<original request>"
-base: "<base commit>"
-stage: requirements
-next_actor: orchestrator
-next_action: Confirm the requirement.
-latest_entry: null
-wait_condition: null
-findings: []
-verdicts: {}

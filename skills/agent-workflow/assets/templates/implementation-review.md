@@ -11,7 +11,7 @@ results:
 code_quality: "<PASS, FAIL or BLOCKED>"
 acceptance: "<PASS, FAIL or BLOCKED>"
 open_blockers: []
-next: orchestrator
+next: coordinator
 ---
 # Implementation review
 

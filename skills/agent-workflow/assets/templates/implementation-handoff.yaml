@@ -1,8 +1,8 @@
 author: implementer
 date: "<date>"
 review: "<history/NNN-contract-review.md>"
-base: "<base commit>"
-checkout: "<ticket checkout>"
+base: "<base revision>"
+checkout: "<absolute checkout path>"
 candidate: "<commit ID or snapshot SHA-256>"
 reproduce: "<restore and verification steps>"
 results:

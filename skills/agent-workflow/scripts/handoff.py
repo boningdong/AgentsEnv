@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml>=6,<7"]
 # ///
-"""Validate the latest engineering exchange without changing ticket records."""
+"""Validate the latest engineering exchange without changing task records."""
 
 import argparse
 import hashlib
@@ -76,8 +76,6 @@ def validate(task, gate):
     records = {}
     for number in sorted(entries, reverse=True):
         kind, path = entries[number]
-        if kind == "product-approval":
-            break
         require(kind in (PROPOSAL, REVIEW, HANDOFF, FINAL), f"Unexpected entry: {path}")
         if kind == FINAL and HANDOFF in records:
             continue
@@ -98,6 +96,7 @@ def validate(task, gate):
         data[kind] = read(records[kind])
         match(data[kind], shape, kind)
     ids = check_ids(data[PROPOSAL]["checks"])
+    require(Path(data[PROPOSAL]["checkout"]).is_absolute(), "Expected absolute checkout path")
     if REVIEW in data:
         review = data[REVIEW]
         require(review["proposal"] == f"history/{records[PROPOSAL].name}", "Wrong proposal")
@@ -106,12 +105,11 @@ def validate(task, gate):
         require(review["decision"] in ("ACCEPT", "CHANGES_REQUESTED"), "Invalid decision")
         if gate == "code" or HANDOFF in data:
             require(review["decision"] == "ACCEPT", "Contract needs changes")
-            require((task / "contract.md").read_bytes() == proposal, "Working contract changed")
     if HANDOFF in data:
         handoff = data[HANDOFF]
         require(handoff["review"] == f"history/{records[REVIEW].name}", "Wrong contract review")
-        require(handoff["base"] == read(task / "review-state.yaml")["base"], "Wrong base")
-        require(Path(handoff["checkout"]).resolve() == task.parents[1], "Wrong checkout")
+        require(handoff["base"] == data[PROPOSAL]["base"], "Wrong base")
+        require(handoff["checkout"] == data[PROPOSAL]["checkout"], "Wrong checkout")
     for kind in (HANDOFF, FINAL):
         if kind in data:
             rows = data[kind]["results"]

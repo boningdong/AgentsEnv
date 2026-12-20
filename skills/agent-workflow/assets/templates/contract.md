@@ -1,5 +1,7 @@
 ---
 author: implementer
+base: "<base revision>"
+checkout: "<absolute checkout path>"
 date: "<date>"
 requirement: "<approval path or original request>"
 criteria: "<applicable project sources and task criteria>"
