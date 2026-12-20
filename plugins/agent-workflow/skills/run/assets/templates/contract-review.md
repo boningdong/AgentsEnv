@@ -1,10 +1,9 @@
 ---
 author: reviewer
-date: "<date>"
-proposal: "<history/NNN-contract-proposal.md>"
-sha256: "<proposal SHA-256>"
+session: "<session ID>"
+after: 2
+sha256: "<reviewed proposal SHA-256>"
 decision: "<ACCEPT or CHANGES_REQUESTED>"
-next: implementer
 ---
 # Contract review
 

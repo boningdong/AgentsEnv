@@ -1,0 +1,5 @@
+{
+  "name": "agent-workflow",
+  "version": "1.0.0",
+  "description": "Coordinate one change through proposal, implementation and independent review."
+}

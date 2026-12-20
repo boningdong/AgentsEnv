@@ -15,6 +15,10 @@ AgentsEnv/                                 agent config directories
 Editing a file in this repository changes it for every configured agent immediately.
 Nothing is copied, so there is no re-sync step and no drift between agents.
 
+## Agent Workflow
+
+Use [agent-workflow](plugins/agent-workflow/README.md) to coordinate one change through proposal, implementation and independent review.
+
 ## Quick start
 
 ```bash
