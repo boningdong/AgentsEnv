@@ -15,6 +15,10 @@ AgentsEnv/                                 agent config directories
 Editing a file in this repository changes it for every configured agent immediately.
 Nothing is copied, so there is no re-sync step and no drift between agents.
 
+## Project setup
+
+Use [project-setup](plugins/project-setup/README.md) to create or extend a project's `AGENTS.md` and local engineering standards.
+
 ## Agent Workflow
 
 Use [agent-workflow](plugins/agent-workflow/README.md) to set up a workspace and coordinate changes through proposal, implementation and independent review.
