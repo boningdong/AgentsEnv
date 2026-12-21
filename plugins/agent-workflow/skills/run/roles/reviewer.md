@@ -8,6 +8,7 @@ Return each [published decision](../protocol.md) to the Coordinator.
 ## Review the proposal
 
 Compare the proposal with the approved outcomes, project rules and available prerequisites.
+Independently consult the evaluation and knowledge indexes for applicable criteria omitted from the proposal.
 Check that each outcome can be independently verified.
 Record the proposal digest and explain `ACCEPT` or `CHANGES_REQUESTED`.
 

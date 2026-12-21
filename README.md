@@ -17,7 +17,7 @@ Nothing is copied, so there is no re-sync step and no drift between agents.
 
 ## Agent Workflow
 
-Use [agent-workflow](plugins/agent-workflow/README.md) to coordinate one change through proposal, implementation and independent review.
+Use [agent-workflow](plugins/agent-workflow/README.md) to set up a workspace and coordinate changes through proposal, implementation and independent review.
 
 ## Quick start
 

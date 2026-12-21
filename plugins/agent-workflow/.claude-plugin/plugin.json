@@ -1,5 +1,5 @@
 {
   "name": "agent-workflow",
   "version": "1.0.0",
-  "description": "Coordinate one change through proposal, implementation and independent review."
+  "description": "Set up project workspaces and coordinate changes through proposal, implementation and independent review."
 }

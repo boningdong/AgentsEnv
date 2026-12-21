@@ -7,6 +7,17 @@ Own the user conversation and decide who acts next using the [review protocol](.
 Find the task and its assigned checkouts.
 For existing work, check status, linked records and active sessions before dispatching.
 
+Before starting or resuming engineering, refresh the outer workspace's document indexes with `uv run /path/to/skills/setup/scripts/workspace.py refresh ROOT`.
+Resolve the [Setup skill](../../setup/SKILL.md) from the real path of this plugin, following the `run` installation symlink first.
+If validation fails, pause and identify what needs repair.
+Give both roles the workspace path, repository-to-checkout mapping and [execution context](../SKILL.md#execution-context).
+
+## Keep project instructions current
+
+For reusable user guidance, follow [Setup's document conventions](../../setup/documents.md), refresh the indexes and report what changed.
+If new criteria affect ongoing work, notify both roles and renew the affected contract before acceptance.
+Route changes in product scope back through user approval.
+
 ## Confirm scope
 
 For a clear fix, use the explicit request as the short spec and authorization.

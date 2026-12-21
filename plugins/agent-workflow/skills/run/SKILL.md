@@ -14,9 +14,16 @@ Read the [review protocol](protocol.md) and the instructions for your role:
 
 ## Execution context
 
-Use the existing workspace, assigned Git checkouts and one shared task directory.
-Apply relevant project instructions, permissions and evaluation criteria.
-If a required input is missing, report it to the Coordinator.
-Leave workspace provisioning and configuration to setup.
+For status only, read the latest records without writing, refreshing or dispatching.
 
-For status only, read the latest records without writing or dispatching.
+For engineering, use the outer workspace, assigned Git checkouts and one shared task directory.
+Read `permissions.md`, applicable repository instructions and `.agent-workspace/workspace.yml`.
+Consult `.agent-workspace/indexes/knowledge.yml` and `evaluation.yml` to find relevant Markdown documents.
+Read the documents and follow their relevant links, including the procedures for any resources in `support/`.
+
+Resolve workspace links relative to their document.
+For links into a registered repository, read the corresponding path in its assigned task checkout.
+If the mapping is ambiguous, pause and clarify it.
+
+If a required input is missing, report it to the Coordinator.
+Leave workspace provisioning and configuration to [Setup](../setup/SKILL.md).

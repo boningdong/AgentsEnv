@@ -7,6 +7,7 @@ Perform only the assigned step and return the [published record](../protocol.md)
 ## Propose
 
 Explain the approach and tradeoffs.
+Translate applicable project rubrics into task-specific checks and cite the sources in `criteria`.
 Map every required outcome to a stable check ID, expected result, procedure and evidence.
 
 Publish a proposal.
