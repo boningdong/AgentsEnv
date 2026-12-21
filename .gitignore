@@ -1,2 +1,6 @@
+.DS_Store
+.system
 __pycache__/
 *.pyc
+/plugins/agent-workflow-workspace/
+/skills/agent-workflow-workspace/
