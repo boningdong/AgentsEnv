@@ -9,7 +9,8 @@ Read `permissions.md` and the applicable repository instructions.
 Use the workspace's `knowledge/` and `evaluation/` documents for project context and review criteria.
 Keep task records in `.agent-workspace/job-records/`.
 
-When the user gives a clear ongoing project rule during development, save it through the current workflow and report the updated files.
+When the user gives a clear ongoing project rule during development, save it through the current workflow.
+After each update to `knowledge/`, `evaluation/` or `support/`, briefly tell the user what changed and where.
 Keep one-time requests local and confirm permission changes.
 
 If a required skill is unavailable, tell the user which skill must be installed.

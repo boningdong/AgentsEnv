@@ -72,6 +72,7 @@ Run `refresh ROOT` and `validate ROOT` with the same script.
 Check that preserved agent instructions route requests to the installed skills.
 Report missing routing or unavailable skills rather than replacing user instructions.
 Summarize what was created, deferred or untested.
+Include a [brief confirmation](documents.md#confirm-saved-changes) of any saved knowledge, evaluation or support changes.
 Show one project-specific example of how the user can ask the agent to maintain knowledge, review criteria or support resources during future work.
 New repositories need a first commit before engineering.
 Return to any pending request using [Run](../run/SKILL.md).
@@ -83,7 +84,7 @@ Return to any pending request using [Run](../run/SKILL.md).
   Restore lost permissions, repositories and project content from trusted copies.
 - **Extend:** Preview `init ROOT` with additional repository options and confirm before applying.
   Existing registrations remain in place.
-- **Update a topic:** Follow [document conventions](documents.md), refresh, validate and tell the user which files changed.
+- **Update a topic:** Follow [document conventions](documents.md), refresh, validate and [briefly confirm what was saved](documents.md#confirm-saved-changes).
 
 Validation checks workspace structure and discovery metadata.
 Only actual execution and review establish whether a task's required checks can pass.

@@ -14,7 +14,8 @@ Give both roles the workspace path, repository-to-checkout mapping and [executio
 
 ## Keep project instructions current
 
-For reusable user guidance, follow [Setup's document conventions](../../setup/documents.md), refresh the indexes and report what changed.
+For reusable user guidance, follow [Setup's document conventions](../../setup/documents.md) and refresh the indexes.
+After each knowledge, evaluation or support update, [briefly confirm what changed and where](../../setup/documents.md#confirm-saved-changes), including changes made by another role.
 If new criteria affect ongoing work, notify both roles and renew the affected contract before acceptance.
 Route changes in product scope back through user approval.
 

@@ -12,7 +12,7 @@ As the project grows, tell your agent what to remember in the same conversation 
 - [Evaluation](evaluation/README.md): “For future layout changes, require screenshots in both themes.”
 - [Support](support/README.md): “Save this sample file as a shared fixture and document how to use it.”
 
-The agent updates the relevant documents and tells you what changed.
+After each update, the agent briefly confirms what it saved and where.
 Say “for this task only” to keep a direction local.
 Changes to [permissions](permissions.md) require your confirmation.
 

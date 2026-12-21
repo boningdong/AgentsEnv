@@ -42,4 +42,12 @@ Preserve the original and avoid overwriting existing resources.
 Document prerequisites and safe usage without running the resource merely to register it.
 
 Refresh and validate the indexes after updates.
-Tell the user what changed and which files were updated, including any failed steps.
+
+## Confirm saved changes
+
+After every update to `knowledge/`, `evaluation/` or `support/`, the user-facing agent gives one short confirmation covering the related changes.
+Name what changed and where it was saved.
+If a write or refresh failed, say what succeeded and what remains unresolved.
+Skip routine index-only notifications.
+
+Example: “Saved `support/sample.csv` and added the expected export rows to `evaluation/export.md`.”
