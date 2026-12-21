@@ -29,7 +29,23 @@ Pushing and merging require separate authorization.
 ## Teach the agent as you work
 
 Try “Keep this sample file for future export tests and document the expected output.”
-The agent briefly confirms what it saved in `knowledge/`, `evaluation/` or `support/`.
+
+```text
+┌────────────┐ referenced by ┌────────────┐   ┌─────────────┐
+│  support/  │◄──────────────│ knowledge/ │   │ evaluation/ │
+└─────┬──────┘               └─────┬──────┘   └──────┬──────┘
+      │                            │                 │
+      ▼                            ▼                 ▼
+┌───────────────────────────────────────────────────────────┐
+│          Agent loop: plan → implement → verify ↺          │
+└───────────────────────────────────────────────────────────┘
+```
+
+- **Support** supplies resources such as scripts, fixtures and manuals.
+- **Knowledge** explains project standards and how to use those resources.
+- **Evaluation** defines what reviewers check and what evidence they need.
+
+The agent briefly confirms what it saved and where.
 Say “for this task only” to keep an instruction local.
 
 [Workspace layout, commands and history](reference.md)
