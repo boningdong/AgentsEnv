@@ -4,10 +4,13 @@ Choose a communication style for the current conversation.
 Activate either profile or both, then ask in plain language to turn one off.
 The preferences rely on conversation context and do not change project instructions.
 
-| Profile      | OpenCode                | Claude Code             |
-| ------------ | ----------------------- | ----------------------- |
-| One minute   | `@overlay-impatient`    | `/overlay:impatient`    |
-| Visual map   | `@overlay-visual-first` | `/overlay:visual-first` |
+| Profile                 | OpenCode                | Claude Code             |
+| ----------------------- | ----------------------- | ----------------------- |
+| One minute per question | `@overlay-impatient`    | `/overlay:impatient`    |
+| Visual map              | `@overlay-visual-first` | `/overlay:visual-first` |
+
+The impatient profile aims for about one minute of reading per independent question.
+Simple answers can be shorter, and complex answers can take longer when needed for clarity.
 
 ## OpenCode
 
