@@ -4,11 +4,16 @@ See the [one-minute overview](README.md) for the workflow and first request.
 
 The [setup skill](skills/setup/SKILL.md) prepares the workspace and indexes your documents.
 The [run skill](skills/run/SKILL.md) coordinates one task through proposal and implementation review.
+The [land skill](skills/land/SKILL.md) publishes reviewed commits and handles PRs through merge.
+The [cleanup skill](skills/cleanup/SKILL.md) reclaims tracked resources.
 The user and Coordinator agree on scope.
 Separate Implementer and Reviewer sessions exchange numbered records.
 
 ```text
+shared/                   Coordinator and mutable task records
 skills/
+├── land/                 PRs, CI and merge authorization
+├── cleanup/              Resource verification and reclamation
 ├── setup/
 │   ├── SKILL.md          Discovery and confirmation
 │   ├── documents.md      How to write project topics
@@ -17,9 +22,9 @@ skills/
 │   └── tests/
 └── run/
     ├── SKILL.md          Execution context
-    ├── roles/            Coordinator, Implementer and Reviewer
+    ├── roles/            Implementer and Reviewer
     ├── protocol.md       Handoffs, review gates and retries
-    ├── assets/templates/ Five Markdown forms with required YAML fields
+    ├── assets/templates/ Six Markdown forms with required YAML fields
     ├── scripts/          Publish, validate and report status
     └── tests/
 ```
@@ -29,8 +34,11 @@ skills/
 Use Git and `uv` with Python 3.10+.
 The handoff publisher uses Unix file locking.
 
-- OpenCode: link both `skills/setup/` and `skills/run/` under `~/.config/opencode/skills/` as `agent-workflow-setup` and `agent-workflow-run`.
-- Claude Code: load `claude --plugin-dir /path/to/plugins/agent-workflow` and use `/agent-workflow:setup` or `/agent-workflow:run`.
+- OpenCode: symlink each `skills/` directory (`setup`, `run`, `land`, `cleanup`) under `~/.config/opencode/skills/` as `agent-workflow-<name>`.
+- Claude Code: load `claude --plugin-dir /path/to/plugins/agent-workflow` and use `/agent-workflow:setup`, `/agent-workflow:run`, `/agent-workflow:land` or `/agent-workflow:cleanup`.
+
+Keep `shared/` alongside `skills/` in the source plugin.
+Landing needs an authenticated provider CLI or API; Docker inspection requires access to the recorded context.
 
 ## Set up a workspace
 
@@ -89,6 +97,20 @@ Restore lost permissions, repositories and user-authored topics from trusted cop
 Run refreshes indexes before engineering and reads applicable documents from the assigned checkouts.
 `run` uses `.agent-workspace/job-records/<task-id>/` for drafts, evidence and shared history across checkouts.
 It does not provision the workspace or create worktrees.
+The [Coordinator](shared/coordinator.md) maintains [resources.yml and landing.yml](shared/records.md) beside the task history.
+Use a clean checkout for each repository; the Implementer commits before independent review.
+
+```text
+run → reviewed → optional land → merged → cleanup
+ ↑                          │
+ └──── code fixes ──────────┘
+```
+
+`land` defaults to manual merge approval; request `auto` explicitly.
+Transient CI issues retry in `land`; code fixes reopen `run` with a numbered follow-up.
+The default limit is two retries per distinct failure across sessions; override it in project instructions.
+Explicit `cleanup` can also reclaim abandoned task resources, preserving unmerged work.
+`cleaned` is independent of `merged`.
 
 ## Read a task's history
 
@@ -123,4 +145,5 @@ Run the offline tests from this plugin folder:
 ```sh
 uv run --with pyyaml --with markdown-it-py python -m unittest discover -s skills/setup/tests
 uv run --with pyyaml python -m unittest discover -s skills/run/tests
+uv run --with pyyaml python -m unittest discover -s shared/tests
 ```

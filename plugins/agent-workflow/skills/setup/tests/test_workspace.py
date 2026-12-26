@@ -72,6 +72,9 @@ class WorkspaceTest(unittest.TestCase):
         self.assertEqual(len(doc["repositories"]), 2)
         self.assertTrue((self.root / "worktrees").is_dir())
         self.assertIn("agent-workflow-run", (self.root / "AGENTS.md").read_text())
+        for name in ("land", "cleanup"):
+            self.assertIn(f"agent-workflow-{name}", (self.root / "AGENTS.md").read_text())
+            self.assertIn(f"/agent-workflow:{name}", (self.root / "CLAUDE.md").read_text())
         self.assertIn("@AGENTS.md", (self.root / "CLAUDE.md").read_text())
         for guide in self.root.rglob("README.md"):
             for link in re.findall(r"\]\(([^)]+)\)", guide.read_text()):

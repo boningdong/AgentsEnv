@@ -80,6 +80,8 @@ class HandoffTest(unittest.TestCase):
         elif kind == "contract-review":
             path = self.history / f"{count:03}-contract-proposal.md"
             data.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), decision="ACCEPT")
+        elif kind == "follow-up":
+            data.update(reason="CI failure: export")
         else:
             data.update(
                 results=[{"id": "A", "result": "PASS", "observed": "Export", "evidence": "log"}]
@@ -88,7 +90,7 @@ class HandoffTest(unittest.TestCase):
                 candidate = self.cli("status").split("Candidate: ")[1].splitlines()[0]
                 data.update(candidate=candidate, code_quality="PASS", acceptance="PASS")
             else:
-                data.update(reproduce="Use saved patch")
+                data.update(reproduce="Check out recorded commit")
         file = self.drafts / f"{kind}.md"
         file.write_text("---\n" + yaml.safe_dump(data | updates) + "---\nDecision and rationale\n")
         return file
@@ -113,6 +115,48 @@ class HandoffTest(unittest.TestCase):
         self.contract()
         (self.history / "006-product-approval/mock.png").write_bytes(b"wrong")
         self.cli("validate", error="Approval asset differs")
+
+    def test_committed_delivery_and_follow_up(self):
+        self.contract()
+        (self.repo / "source").write_text("updated")
+        self.publish("implementation-handoff", error="Uncommitted")
+        self.git(self.repo, "add", "source")
+        self.publish("implementation-handoff", error="Uncommitted")
+        self.git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                 "commit", "-qm", "export")
+        self.publish("implementation-handoff")
+        self.publish("implementation-review")
+        self.assertIn(self.git(self.repo, "rev-parse", "HEAD"), self.cli("validate", "--gate", "deliver"))
+        self.cli("validate", "--gate", "code", error="Accepted contract")
+        self.git(self.repo, "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                 "commit", "--allow-empty", "-qm", "changed head")
+        self.cli("validate", "--gate", "deliver", error="Checkout differs")
+        self.publish("follow-up")
+        self.cli("validate", "--gate", "deliver", error="Passing independent")
+        self.cli("validate", "--gate", "code")
+        self.publish("implementation-handoff")
+        self.publish("implementation-review")
+        self.cli("validate", "--gate", "deliver")
+        self.repo.rename(self.root / "retired")
+        self.cli("validate")
+
+    def test_legacy_dirty_review_readable_only(self):
+        self.contract()
+        self.publish("implementation-handoff")
+        self.publish("implementation-review")
+        (self.repo / "extra").write_text("legacy")
+        sys.path.insert(0, str(RUN / "scripts"))
+        self.addCleanup(sys.path.pop, 0)
+        import handoff
+        for path in sorted(self.history.iterdir())[3:]:
+            header, body = handoff.parse(path.read_bytes())
+            header["published"].pop("heads", None)
+            target = header["published"] if "candidate" in header["published"] else header
+            target["candidate"] = handoff.snapshot(self.checkouts)
+            path.write_text("---\n" + yaml.safe_dump(header) + "---\n" + body)
+        self.cli("validate")
+        self.cli("validate", "--gate", "deliver", error="Uncommitted")
+        self.publish("follow-up")
 
     def test_numbering_and_stale_draft(self):
         self.publish("contract-proposal", after=0, error="Stale")
@@ -140,7 +184,7 @@ class HandoffTest(unittest.TestCase):
         (self.repo / "new").unlink()
         self.publish("implementation-review")
         (self.root / "worktrees/front/source").write_text("later")
-        self.cli("validate", "--gate", "deliver", error="Checkout differs")
+        self.cli("validate", "--gate", "deliver", error="Uncommitted")
         (self.task / "evidence/log").unlink()
         self.cli("validate", error="Missing or unsafe")
 

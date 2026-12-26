@@ -14,7 +14,8 @@ Record the proposal digest and explain `ACCEPT` or `CHANGES_REQUESTED`.
 
 ## Review the candidate
 
-Verify candidate identity, inspect changes and independently exercise every required check.
+Verify candidate identity and recorded HEADs, inspect the full task diff including earlier commits and independently exercise every required check.
+Report any unrelated commits or uncommitted task changes as blockers.
 Compare results with the approved references and project rubric.
 Record observations, evidence and separate quality and acceptance verdicts.
 

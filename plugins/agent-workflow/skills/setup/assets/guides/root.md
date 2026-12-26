@@ -2,6 +2,9 @@
 
 Open this folder in your agent and ask for a change, a review or a progress update.
 For example, “Fix the export bug and have a separate reviewer verify it.”
+After local testing, ask “Land the export fix.”
+The agent waits for approval before merging unless you explicitly request auto-merge.
+After merge it cleans up tracked resources; you can also request cleanup separately.
 
 ## Ask your agent to maintain the workspace
 

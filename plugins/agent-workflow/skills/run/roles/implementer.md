@@ -18,5 +18,8 @@ Address requested changes in a new proposal and wait for the Coordinator to conf
 Verify the assigned checkouts and implement the accepted proposal.
 If the approach must change, pause for renewed contract review.
 
-Run the checks, address findings by ID and publish a reproducible candidate after each change.
+Commit only task changes in meaningful commits before each implementation handoff, including fixes.
+Preserve unrelated work; request an isolated checkout if necessary.
+Run the checks on the committed candidate, address findings by ID and publish restoration steps using the commit IDs.
+Leave pushing, PRs and merging to the Coordinator.
 Stop editing while the Reviewer evaluates it.

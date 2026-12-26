@@ -15,12 +15,14 @@ Resolve any existing task symlink before publishing.
 | Reviewer    | [Contract review][decision]   | Proposal SHA-256, decision and reasons            |
 | Implementer | [Implementation][handoff]     | Changes, restoration steps, results and fixes     |
 | Reviewer    | [Independent review][review]  | Candidate digest, evidence, verdicts and blockers |
+| Coordinator | [Follow-up][follow]           | Reason to reopen a passing candidate             |
 
 [approval]: assets/templates/product-approval.md
 [proposal]: assets/templates/contract-proposal.md
 [decision]: assets/templates/contract-review.md
 [handoff]: assets/templates/implementation-handoff.md
 [review]: assets/templates/implementation-review.md
+[follow]: assets/templates/follow-up.md
 
 ### Prepare the draft
 
@@ -66,7 +68,9 @@ After `ACCEPT`, the Coordinator validates `--gate code` before implementation.
 ### Candidate handoff
 
 Stop edits during handoff and review.
-For uncommitted work, the Implementer retains a restorable patch and any new files as evidence.
+Commit task changes before handoff and record how to restore each checkout.
+Handoff and delivery require clean checkouts, except for the untracked `.agent-workspace` symlink.
+Isolate unrelated changes without discarding or committing them.
 
 The script fingerprints HEAD, tracked diffs and nonignored untracked files across the listed Git roots.
 Include submodule checkouts separately when relevant.
@@ -90,6 +94,11 @@ If the checkout cannot be verified, mark both verdicts `BLOCKED`.
 
 Before delivery, the Coordinator validates `--gate deliver`.
 Both verdicts and every independent check must pass, no blockers may remain, and the checkouts must still match.
+Use the exact HEADs printed by this gate for landing.
+Legacy uncommitted candidates remain readable but must reenter implementation.
+After a pass, only the Coordinator may publish a `follow-up` to reopen implementation within the same scope.
+This clears delivery eligibility until a new implementation handoff and independent pass.
+Use a new approval for changed scope.
 
 Humans confirm sign-off authenticity and evidence correctness.
 Session labels alone cannot prove reviewer independence.

@@ -27,7 +27,8 @@ APPROVAL, PROPOSAL, DECISION, BUILD, REVIEW = (
     "implementation-handoff",
     "implementation-review",
 )
-KINDS = (APPROVAL, PROPOSAL, DECISION, BUILD, REVIEW)
+FOLLOW_UP = "follow-up"
+KINDS = (APPROVAL, PROPOSAL, DECISION, BUILD, REVIEW, FOLLOW_UP)
 VERDICTS = ("PASS", "FAIL", "BLOCKED")
 
 
@@ -87,7 +88,7 @@ def git(repo, *args):
     return subprocess.run(["git", "-C", repo, *args], check=True, stdout=subprocess.PIPE).stdout
 
 
-def snapshot(checkouts, initial=False):
+def snapshot(checkouts, initial=False, committed_heads=None):
     """Fingerprint HEAD, tracked changes and nonignored untracked files in each checkout."""
     snapshots = {}
     for entry in checkouts:
@@ -101,6 +102,13 @@ def snapshot(checkouts, initial=False):
         )
         require(str(repo.resolve()) not in snapshots, "Duplicate checkout")
         head = git(repo, "rev-parse", "HEAD").decode().strip()
+        if committed_heads is not None:
+            status = git(repo, "status", "--porcelain=v1", "-z", "-uall", "--ignore-submodules=none")
+            require(
+                not status or (status == b"?? .agent-workspace\0" and (repo / ".agent-workspace").is_symlink()),
+                f"Uncommitted changes in {repo}; isolate unrelated work and commit task changes",
+            )
+            committed_heads[str(repo.resolve())] = head
         if initial:
             require(head == entry["base"], "Base differs from HEAD")
         else:
@@ -127,12 +135,14 @@ def next_steps(kind, record):
         return [BUILD, PROPOSAL] if record["decision"] == "ACCEPT" else [PROPOSAL]
     if kind == BUILD:
         return [REVIEW]
+    if kind == FOLLOW_UP:
+        return [BUILD, PROPOSAL]
     verdicts = (record["code_quality"], record["acceptance"])
     if "FAIL" in verdicts:
         return [BUILD, PROPOSAL]
     if "BLOCKED" in verdicts:
         return [REVIEW, BUILD, PROPOSAL]
-    return []
+    return [FOLLOW_UP]
 
 
 class Exchange:
@@ -143,6 +153,7 @@ class Exchange:
         self.roles = {}
         self.record = {}
         self.candidate = None
+        self.heads = {}
         self.last_hash = None
         self.last_path = None
 
@@ -157,11 +168,12 @@ class Exchange:
         require(
             self.roles.setdefault(session, role) == role, "Session already used by another role"
         )
+        if kind in (APPROVAL, PROPOSAL, FOLLOW_UP):
+            self.heads = {}
+            self.candidate = None
         if kind == APPROVAL:
             self.cycle = self.count + 1
-            self.candidate = None
         elif kind == PROPOSAL:
-            self.candidate = None
             self.checkouts = record["checkouts"]
             self.ids = {row["id"] for row in record["checks"]}
             require(len(self.ids) == len(record["checks"]), "Duplicate check ID")
@@ -170,7 +182,7 @@ class Exchange:
         elif kind == DECISION:
             require(record["decision"] in ("ACCEPT", "CHANGES_REQUESTED"), "Invalid decision")
             require(record["sha256"] == self.last_hash, "Wrong proposal digest")
-        else:
+        elif kind in (BUILD, REVIEW):
             rows = record["results"]
             require(
                 len(rows) == len(self.ids) and {row["id"] for row in rows} == self.ids,
@@ -182,7 +194,8 @@ class Exchange:
                     local_file(self.task / "evidence", row["evidence"])
             if kind == BUILD:
                 if publishing:
-                    self.candidate = snapshot(self.checkouts)
+                    self.heads = {}
+                    self.candidate = snapshot(self.checkouts, committed_heads=self.heads)
             else:
                 require(record["candidate"] == self.candidate, "Wrong candidate")
                 verdicts = (record["code_quality"], record["acceptance"])
@@ -199,8 +212,12 @@ class Exchange:
         self.record = record
         self.kind = kind
 
-    def verify_checkout(self):
-        require(self.candidate == snapshot(self.checkouts), "Checkout differs from candidate")
+    def verify_checkout(self, delivery=False):
+        heads = {} if delivery else None
+        require(self.candidate == snapshot(self.checkouts, committed_heads=heads), "Checkout differs from candidate")
+        if delivery:
+            require(not self.heads or self.heads == heads, "Recorded commits differ")
+            self.heads = heads
 
     def gate(self, gate):
         if gate == "code":
@@ -208,8 +225,8 @@ class Exchange:
             if self.kind == DECISION:
                 snapshot(self.checkouts, initial=True)
         elif gate == "deliver":
-            require(self.kind == REVIEW and not self.allowed, "Passing independent review required")
-            self.verify_checkout()
+            require(FOLLOW_UP in self.allowed, "Passing independent review required")
+            self.verify_checkout(delivery=True)
 
     def replay(self):
         history = self.task / "history"
@@ -233,6 +250,7 @@ class Exchange:
             require(meta["previous"] == self.last_path, "Wrong predecessor")
             if kind == BUILD:
                 self.candidate = meta["candidate"]
+                self.heads = meta.get("heads", {})
             self.advance(kind, record, body)
             require(meta["cycle"] == self.cycle, "Wrong cycle")
             if kind == APPROVAL:
@@ -254,7 +272,10 @@ class Exchange:
                     print(f"{field}: {self.record[field]}")
         if self.candidate:
             print(f"Candidate: {self.candidate}")
-        print("Next:", ", ".join(self.allowed) or "Coordinator: check delivery")
+        for repo, head in self.heads.items():
+            print(f"HEAD: {head} {repo}")
+        print("Next:", "Coordinator: check delivery or publish follow-up" if FOLLOW_UP in self.allowed
+              else ", ".join(self.allowed))
 
 
 def filename(number, kind):
@@ -273,6 +294,7 @@ def publish(state, kind, draft):
     }
     if kind == BUILD:
         meta["candidate"] = state.candidate
+        meta["heads"] = state.heads
     with tempfile.TemporaryDirectory(dir=state.task) as tmp:
         staged = Path(tmp) / target.name
         entry = staged

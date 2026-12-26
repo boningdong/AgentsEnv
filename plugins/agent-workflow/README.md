@@ -18,13 +18,18 @@ Each decision is recorded so you can inspect the evidence or resume later.
 
 The Reviewer checks the plan before coding, then tests the result independently.
 The Coordinator reports what passed, what’s blocked and where to find the evidence.
-Pushing and merging require separate authorization.
+`run` stops with committed, independently reviewed changes ready for local testing.
+Ask for `land` to push, open a PR, monitor CI and reviews, and route fixes back through `run`.
+The default `manual` mode waits for your approval before merging; request `auto` to authorize automatic merging.
+After verified merge, `cleanup` reclaims tracked resources.
+You can also request cleanup independently.
 
 ## Get started
 
-1. [Install both skills](reference.md#install), then ask “Set up agent-workflow for `~/Projects/Editor`.”
+1. [Install the skills](reference.md#install), then ask “Set up agent-workflow for `~/Projects/Editor`.”
 2. Confirm the proposed workspace, review criteria and permissions.
 3. Open the workspace and ask “Fix the export bug.”
+4. After testing, ask “Land the export fix.” Or request “Fix the export bug and land it with auto-merge” upfront.
 
 ## Teach the agent as you work
 
