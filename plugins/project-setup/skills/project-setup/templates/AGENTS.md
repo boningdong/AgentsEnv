@@ -18,6 +18,7 @@ Update or remove obsolete guidance in the same change.
 - [Architecture](docs/architecture-standards.md)
 - [File organization](docs/file-organization-standards.md)
 - [Testing and verification](docs/testing-standards.md)
+- [Version control](docs/version-control-standards.md)
 
 ## Working agreement
 

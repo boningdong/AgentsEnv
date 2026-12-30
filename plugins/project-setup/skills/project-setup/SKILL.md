@@ -1,6 +1,6 @@
 ---
 name: project-setup
-description: Set up a project's AGENTS.md and local engineering standards. Use when initializing repository instructions, adopting the shared coding, architecture, file organization and testing standards, or integrating them into an existing project. Skip application scaffolding and dependency installation.
+description: Set up a project's AGENTS.md and local engineering standards. Use when initializing repository instructions, adopting the shared coding, architecture, file organization, testing and version control standards, or integrating them into an existing project. Skip application scaffolding and dependency installation.
 ---
 
 # Project setup
@@ -13,7 +13,7 @@ You own inspection, integration and verification; the user decides conflicts.
 Use the project directory the user names, otherwise the current project root.
 Ask if the target is ambiguous.
 Read its instructions, README, linked policies and relevant documentation, including existing work in progress.
-Read [the template](templates/AGENTS.md) and all four files in `standards/` beside this skill.
+Read [the template](templates/AGENTS.md) and every file in `standards/` beside this skill.
 The template's links describe destinations relative to the target `AGENTS.md`.
 
 Map each topic to its existing authoritative document or, if absent, to the template's default path.

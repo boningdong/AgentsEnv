@@ -1,12 +1,13 @@
 # Project setup
 
 Ask your agent: “Set up project standards in `~/Projects/Atlas`.”
-The [skill](skills/project-setup/SKILL.md) creates a local [AGENTS.md](skills/project-setup/templates/AGENTS.md) that links to four documents.
+The [skill](skills/project-setup/SKILL.md) creates a local [AGENTS.md](skills/project-setup/templates/AGENTS.md) that links to these engineering standards:
 
 - [Coding](skills/project-setup/standards/coding-standards.md): responsibilities, names, identifiers and scripts.
 - [Architecture](skills/project-setup/standards/architecture-standards.md): boundaries, state and persistence.
 - [File organization](skills/project-setup/standards/file-organization-standards.md): file names and directory hierarchy.
 - [Testing](skills/project-setup/standards/testing-standards.md): test scope, regression cases and verification.
+- [Version control](skills/project-setup/standards/version-control-standards.md): self-contained commits and pull requests.
 
 ## Use the skill
 
